@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="section-card" style="max-width: 760px; margin: 0 auto;">
+    <h1 style="margin-bottom: 0.45rem;">Create Product</h1>
+    <p style="margin-top: 0; color: #6f6558;">Fill in product details to add a new item to your store catalog.</p>
+<form action="{% url 'create_product_with_form' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+<button type="submit" class="btn">Create Product</button>
+</form>
+</section>
+{% endblock %}

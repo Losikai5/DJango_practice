@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fff8ef;
+            --surface: #ffffff;
+            --text: #1f1f1f;
+            --muted: #5f5b56;
+            --primary: #d94826;
+            --primary-dark: #ac381d;
+            --accent: #f5bb5c;
+            --border: #e8ddcd;
+            --shadow: 0 10px 30px rgba(91, 59, 28, 0.12);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Manrope", "Segoe UI", sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 12% 15%, #ffe4be 0%, #fff8ef 40%),
+                        radial-gradient(circle at 90% 85%, #f9d59c 0%, rgba(249, 213, 156, 0) 40%),
+                        var(--bg);
+            min-height: 100vh;
+        }
+
+        .page-wrap {
+            width: min(1120px, 92vw);
+            margin: 0 auto;
+            padding: 1.25rem 0 3rem;
+        }
+
+        .site-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: linear-gradient(120deg, #fff 0%, #fffaf2 100%);
+            box-shadow: var(--shadow);
+            animation: rise-in 0.55s ease-out;
+        }
+
+        .brand {
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .chip:hover {
+            transform: translateY(-2px);
+            background: #fff1df;
+        }
+
+        .chip-primary {
+            border-color: var(--primary);
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), #f16c3f);
+        }
+
+        .chip-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), #d95e35);
+        }
+
+        .welcome {
+            color: var(--muted);
+            margin: 0 0.4rem;
+            font-weight: 600;
+        }
+
+        main {
+            margin-top: 1.4rem;
+            animation: fade-in 0.75s ease-out;
+        }
+
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: clamp(1rem, 2vw, 1.6rem);
+            box-shadow: var(--shadow);
+        }
+
+        h1, h2, h3 {
+            font-family: "Fraunces", Georgia, serif;
+            margin-top: 0;
+            line-height: 1.14;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 0;
+            border-radius: 12px;
+            padding: 0.65rem 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(120deg, var(--primary), #f2724a);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-secondary {
+            color: var(--text);
+            background: #fcebd0;
+        }
+
+        .btn-danger {
+            background: linear-gradient(120deg, #b21e35, #d00000);
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            margin-top: 0.35rem;
+            margin-bottom: 1rem;
+            padding: 0.72rem 0.8rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fffdf9;
+            font: inherit;
+        }
+
+        form label {
+            font-weight: 700;
+            color: #3a332d;
+        }
+
+        .messages {
+            margin-bottom: 1rem;
+            padding: 0.65rem 0.8rem;
+            border-radius: 10px;
+            border: 1px solid #f0c98f;
+            background: #fff2db;
+        }
+
+        .error {
+            color: #9f1c1c;
+            margin-top: -0.7rem;
+            margin-bottom: 0.9rem;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 760px) {
+            .site-nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .welcome {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    </style>
+    
+    {% block title %}
+    {% if title %}
+        <title>{{ title }}</title>
+    {% else %}
+        <title>Django</title>
+    {% endif %}
+    {% endblock title %}
+</head>
+<body>
+    <div class="page-wrap">
+        <nav class="site-nav">
+            <a class="brand" href="{% url 'homepage' %}">Kampala Storefront</a>
+            <div class="nav-links">
+                <a class="chip" href="{% url 'homepage' %}">Home</a>
+                <a class="chip" href="{% url 'about' %}">About</a>
+            {% if user.is_authenticated %}
+                <span class="welcome">Hi, {{ user.username }}</span>
+                <a class="chip chip-primary" href="{% url 'create_product' %}">Create Product</a>
+                <a class="chip" href="{% url 'logout_user' %}">Logout</a>
+            {% else %}
+                <a class="chip" href="{% url 'login_user' %}">Login</a>
+                <a class="chip chip-primary" href="{% url 'register_user' %}">Register</a>
+            {% endif %}
+            </div>
+        </nav>
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+</body>
+</html>

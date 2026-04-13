@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-card" style="max-width: 860px;">
+    <h1 style="margin-bottom: 0.5rem;">{{ title }}</h1>
+    <p style="max-width: 65ch; color: #5f5b56;">
+        This storefront is built with Django and designed for quick product discovery, easy inventory updates,
+        and a smooth shopping experience on both desktop and mobile devices.
+    </p>
+    <a href="{% url 'homepage' %}" class="btn btn-secondary">Browse Products</a>
+</section>
+{% endblock %}
